@@ -6,13 +6,13 @@ public class Compte
     public string Nom { get; set; }
     public double Solde { get; set; }
 
-    // Méthode afficher
+    // Méthode afficher :
     public void Afficher()
     {
         Console.WriteLine(Numero + " / " + Nom + " / " + Solde + " €");
     }
 
-    // Créditer
+    // Créditer :
     public bool Crediter(double montant)
     {
         if (montant <= 0)
@@ -25,7 +25,7 @@ public class Compte
         return true;
     }
 
-    // Débiter (avec découvert autorisé jusqu'à -200)
+    // Débiter (avec découvert autorisé jusqu'à -200) :
     public bool Debiter(double montant)
     {
         if (montant <= 0)
@@ -44,7 +44,7 @@ public class Compte
         return true;
     }
 
-    // Méthode transfert
+    // Méthode transfert :
     public static void Transferer(Compte source, Compte destination, double montant)
     {
         if (source == destination)
@@ -69,17 +69,17 @@ class Program
 {
     static void Main()
     {
-        // 1. Création des comptes
+        // 1. Création des comptes :
         Compte compte1 = new Compte();
         Compte compte2 = new Compte();
         Compte compte3 = new Compte();
 
-        // 2. Initialiser compte1
+        // 2. Initialiser compte1 :
         compte1.Numero = 1;
         compte1.Nom = "Alice";
         compte1.Solde = 1000;
 
-        // 3. Initialiser compte2 et compte3
+        // 3. Initialiser compte2 et compte3 :
         compte2.Numero = 2;
         compte2.Nom = "Bob";
         compte2.Solde = 500;
@@ -88,7 +88,7 @@ class Program
         compte3.Nom = "Charlie";
         compte3.Solde = 200;
 
-        // Tableau pour boucle
+        // Tableau pour boucle :
         Compte[] comptes = { compte1, compte2, compte3 };
 
         Console.WriteLine("Liste des comptes :");
@@ -100,7 +100,7 @@ class Program
 
         Console.WriteLine();
 
-        // Référence vs copie
+        // Référence vs copie :
         Compte compte4 = compte1;
 
         compte1.Crediter(500);
@@ -122,18 +122,18 @@ class Program
 
         Console.WriteLine();
 
-        // Test transfert valide
+        // Test transfert valide :
         Compte.Transferer(compte1, compte2, 200);
 
-        // Test transfert refusé
+        // Test transfert refusé :
         Compte.Transferer(compte3, compte2, 1000);
 
-        // Test transfert vers le même compte
+        // Test transfert vers le même compte :
         Compte.Transferer(compte2, compte2, 100);
 
         Console.WriteLine();
 
-        // Affichage final
+        // Affichage final :
         Console.WriteLine("Etat final des comptes :");
         compte1.Afficher();
         compte2.Afficher();
