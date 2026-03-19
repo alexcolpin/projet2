@@ -94,3 +94,19 @@ class Program
         Console.WriteLine("Opérations : " + p.NombreOperations);
     }
 }
+/*
+question partie 3 :
+    1. Quelles informations sont identiques entre Compte, CompteEpargne et 
+    ComptePayant ? 
+        mêmes attributs : Numero, Nom, Solde
+
+    2. Quelles méthodes sont dupliquées ? 
+        mêmes méthodes : Crediter, Debiter, Afficher
+
+    3. Que se passe-t-il si on modifie une seule classe ? 
+        si on modifie une → faut modifier les autres
+ 
+    4. Est-ce que ce code est facile à maintenir ? Pourquoi ? 
+        non, car code dupliqué
+
+*/
