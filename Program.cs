@@ -1,10 +1,13 @@
 ﻿using System;
 
-public class Compte
+public class CompteEpargne
 {
     public int Numero { get; set; }
     public string Nom { get; set; }
     public double Solde { get; set; }
+
+    public double TauxInteret { get; set; }
+    public string DateOuverture { get; set; }
 
     public void Afficher()
     {
@@ -21,9 +24,7 @@ public class Compte
 
     public bool Debiter(double montant)
     {
-        if (montant <= 0) return false;
-
-        if (Solde - montant < -200)
+        if (Solde - montant < 0)
         {
             Console.WriteLine("Refusé");
             return false;
@@ -32,13 +33,34 @@ public class Compte
         Solde -= montant;
         return true;
     }
+}
 
-    public static void Transferer(Compte source, Compte destination, double montant)
+public class ComptePayant
+{
+    public int Numero { get; set; }
+    public string Nom { get; set; }
+    public double Solde { get; set; }
+
+    public double Commission { get; set; }
+    public int NombreOperations { get; set; }
+
+    public void Afficher()
     {
-        if (source.Debiter(montant))
-        {
-            destination.Crediter(montant);
-        }
+        Console.WriteLine(Numero + " / " + Nom + " / " + Solde);
+    }
+
+    public bool Crediter(double montant)
+    {
+        Solde += montant - Commission;
+        NombreOperations++;
+        return true;
+    }
+
+    public bool Debiter(double montant)
+    {
+        Solde -= montant + Commission;
+        NombreOperations++;
+        return true;
     }
 }
 
@@ -46,27 +68,29 @@ class Program
 {
     static void Main()
     {
-        Compte c1 = new Compte();
-        c1.Numero = 1;
-        c1.Nom = "Alice";
-        c1.Solde = 1000;
+        CompteEpargne e = new CompteEpargne();
+        e.Numero = 10;
+        e.Nom = "Diane";
+        e.Solde = 800;
+        e.TauxInteret = 0.04;
+        e.DateOuverture = "01/09/2024";
 
-        Compte c2 = new Compte();
-        c2.Numero = 2;
-        c2.Nom = "Bob";
-        c2.Solde = 500;
+        e.Crediter(100);
+        e.Debiter(200);
+        e.Debiter(800);
+        e.Afficher();
 
-        Compte c3 = new Compte();
-        c3.Numero = 3;
-        c3.Nom = "Charlie";
-        c3.Solde = 200;
+        ComptePayant p = new ComptePayant();
+        p.Numero = 11;
+        p.Nom = "Emma";
+        p.Solde = 600;
+        p.Commission = 2;
 
-        c1.Crediter(300);
-        c2.Debiter(100);
-        Compte.Transferer(c1, c3, 150);
+        p.Crediter(50);
+        p.Debiter(100);
+        p.Debiter(50);
 
-        c1.Afficher();
-        c2.Afficher();
-        c3.Afficher();
+        p.Afficher();
+        Console.WriteLine("Opérations : " + p.NombreOperations);
     }
 }
