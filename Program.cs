@@ -1,20 +1,19 @@
 ﻿using System;
 
-public class CompteEpargne
+public class Compte
 {
     public int Numero { get; set; }
     public string Nom { get; set; }
     public double Solde { get; set; }
 
-    public double TauxInteret { get; set; }
-    public string DateOuverture { get; set; }
-
-    public void Afficher()
+    public Compte(int numero, string nom, double solde)
     {
-        Console.WriteLine(Numero + " / " + Nom + " / " + Solde);
+        Numero = numero;
+        Nom = nom;
+        Solde = solde;
     }
 
-    public bool Crediter(double montant)
+    public virtual bool Crediter(double montant)
     {
         if (montant <= 0) return false;
 
@@ -22,9 +21,9 @@ public class CompteEpargne
         return true;
     }
 
-    public bool Debiter(double montant)
+    public virtual bool Debiter(double montant)
     {
-        if (Solde - montant < 0)
+        if (Solde - montant < -200)
         {
             Console.WriteLine("Refusé");
             return false;
@@ -33,34 +32,59 @@ public class CompteEpargne
         Solde -= montant;
         return true;
     }
-}
-
-public class ComptePayant
-{
-    public int Numero { get; set; }
-    public string Nom { get; set; }
-    public double Solde { get; set; }
-
-    public double Commission { get; set; }
-    public int NombreOperations { get; set; }
 
     public void Afficher()
     {
         Console.WriteLine(Numero + " / " + Nom + " / " + Solde);
     }
+}
 
-    public bool Crediter(double montant)
+public class CompteEpargne : Compte
+{
+    public double TauxInteret { get; set; }
+    public string DateOuverture { get; set; }
+
+    public CompteEpargne(int n, string nom, double s, double t, string d)
+        : base(n, nom, s)
     {
-        Solde += montant - Commission;
-        NombreOperations++;
-        return true;
+        TauxInteret = t;
+        DateOuverture = d;
     }
 
-    public bool Debiter(double montant)
+    public override bool Debiter(double montant)
     {
-        Solde -= montant + Commission;
+        if (Solde - montant < 0)
+        {
+            Console.WriteLine("Refusé");
+            return false;
+        }
+
+        return base.Debiter(montant);
+    }
+}
+
+public class ComptePayant : Compte
+{
+    public double Commission { get; set; }
+    public int NombreOperations { get; set; }
+
+    public ComptePayant(int n, string nom, double s, double c)
+        : base(n, nom, s)
+    {
+        Commission = c;
+        NombreOperations = 0;
+    }
+
+    public override bool Crediter(double montant)
+    {
         NombreOperations++;
-        return true;
+        return base.Crediter(montant - Commission);
+    }
+
+    public override bool Debiter(double montant)
+    {
+        NombreOperations++;
+        return base.Debiter(montant + Commission);
     }
 }
 
@@ -68,45 +92,12 @@ class Program
 {
     static void Main()
     {
-        CompteEpargne e = new CompteEpargne();
-        e.Numero = 10;
-        e.Nom = "Diane";
-        e.Solde = 800;
-        e.TauxInteret = 0.04;
-        e.DateOuverture = "01/09/2024";
+        Compte c1 = new Compte(20, "Farid", 1500);
+        CompteEpargne c2 = new CompteEpargne(21, "Gina", 1000, 0.03, "15/01/2024");
+        ComptePayant c3 = new ComptePayant(22, "Hugo", 700, 3);
 
-        e.Crediter(100);
-        e.Debiter(200);
-        e.Debiter(800);
-        e.Afficher();
-
-        ComptePayant p = new ComptePayant();
-        p.Numero = 11;
-        p.Nom = "Emma";
-        p.Solde = 600;
-        p.Commission = 2;
-
-        p.Crediter(50);
-        p.Debiter(100);
-        p.Debiter(50);
-
-        p.Afficher();
-        Console.WriteLine("Opérations : " + p.NombreOperations);
+        c1.Afficher();
+        c2.Afficher();
+        c3.Afficher();
     }
 }
-/*
-question partie 3 :
-    1. Quelles informations sont identiques entre Compte, CompteEpargne et 
-    ComptePayant ? 
-        mêmes attributs : Numero, Nom, Solde
-
-    2. Quelles méthodes sont dupliquées ? 
-        mêmes méthodes : Crediter, Debiter, Afficher
-
-    3. Que se passe-t-il si on modifie une seule classe ? 
-        si on modifie une → faut modifier les autres
- 
-    4. Est-ce que ce code est facile à maintenir ? Pourquoi ? 
-        non, car code dupliqué
-
-*/
